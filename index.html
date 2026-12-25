@@ -1,542 +1,302 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pablo Medina | Senior Backend Developer &amp; Cloud Engineer</title>
-    <meta name="description" content="Senior backend developer with 20+ years of experience. Top Rated Plus consultant on Upwork, 100% Job Success, 23,526+ hours delivered." />
-    <meta name="author" content="Pablo Medina" />
-    <link rel="canonical" href="https://www.pablomedina.dev/" />
-
-    <meta property="og:type" content="profile" />
-    <meta property="og:url" content="https://www.pablomedina.dev/" />
-    <meta property="og:title" content="Pablo Medina, Senior Backend Developer &amp; Cloud Engineer" />
-    <meta property="og:description" content="Senior backend developer with 20+ years of experience. Top Rated Plus consultant on Upwork, 100% Job Success, 23,526+ hours delivered." />
-    <meta property="og:image" content="https://www.pablomedina.dev/assets/img/profile.jpg" />
-    <meta property="og:image:width" content="600" />
-    <meta property="og:image:height" content="600" />
-    <meta property="og:image:alt" content="Portrait of Pablo Medina" />
-    <meta name="twitter:card" content="summary" />
-
-    <link rel="icon" href="assets/ico/favicon.ico" sizes="any" />
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/ico/apple-touch-icon.png" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet" />
-    <meta name="theme-color" content="#f4f3ee" />
-
-    <style>
-:root {
-  /* Claude brand palette: Crail, Cloudy, Pampas, White */
-  --crail: #c15f3c;
-  --cloudy: #b1ada1;
-  --pampas: #f4f3ee;
-
-  --primary: #141413;
-  --secondary: #5e5d59;
-  --accent: #c15f3c;
-  --link: #a84e2e; /* darker Crail, keeps text links above 4.5:1 on Pampas */
-  --bg: var(--pampas);
-  --card: #ffffff;
-  --border: #e3e0d6;
-  --shadow: rgba(20, 20, 19, 0.06);
-  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --primary: #f4f3ee;
-    --secondary: #b1ada1;
-    --accent: #d97757;
-    --link: #e08a6b;
-    --bg: #1f1e1d;
-    --card: #2a2927;
-    --border: #3a3936;
-    --shadow: rgba(0, 0, 0, 0.3);
-  }
-}
-
-* {
-  box-sizing: border-box;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-}
-
-h1, h2, h3, .quote p {
-  font-family: var(--serif);
-  font-weight: 500;
-}
-
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101513">
+  <title>Pablo Medina — Senior Backend Engineer & Architect</title>
+  <meta name="description" content="Senior Backend Engineer and technical consultant with 20+ years building, modernizing and operating backend systems. PHP, Go, Python, AWS and databases.">
+  <meta name="author" content="Pablo Medina">
+  <link rel="canonical" href="https://www.pablomedina.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.pablomedina.dev/">
+  <meta property="og:title" content="Pablo Medina — Senior Backend Engineer & Architect">
+  <meta property="og:description" content="I build, modernize and operate the backend systems businesses depend on. 20+ years of hands-on engineering experience.">
+  <meta property="og:image" content="https://www.pablomedina.dev/assets/img/profile.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/ico/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/ico/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101513;
+      --surface: #171f1b;
+      --surface-2: #1d2822;
+      --text: #f0f2ec;
+      --muted: #a4afa6;
+      --line: #2c3931;
+      --accent: #b8e36b;
+      --accent-ink: #17200f;
+      --mono: "DM Mono", monospace;
+      --sans: "DM Sans", sans-serif;
+      --display: "Manrope", sans-serif;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--primary);
-      line-height: 1.6;
+      color: var(--text);
+      font: 16px/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased;
     }
-
-    .container {
-      max-width: 900px;
-      margin: auto;
-      padding: 40px 20px;
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .topbar { border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .wordmark { font: 700 15px var(--display); letter-spacing: -.03em; }
+    .wordmark span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; color: var(--muted); font-size: 13px; }
+    .nav-links a:hover { color: var(--text); }
+    .availability { font: 11px var(--mono); color: var(--accent); letter-spacing: .04em; }
+    .availability:before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 9px 1px 0; border-radius: 50%; background: var(--accent); }
+    .hero { padding: 104px 0 88px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; align-items: center; gap: 72px; }
+    .eyebrow, .section-kicker { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .13em; color: var(--accent); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 780px; margin: 20px 0 22px; font: 600 clamp(42px, 6vw, 72px)/1.06 var(--display); letter-spacing: -.065em; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .hero-copy { max-width: 660px; color: var(--muted); font-size: 18px; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; gap: 12px; padding: 13px 18px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; border-radius: 4px; }
+    .button:hover { color: var(--accent-ink); background: #c9f184; }
+    .text-link { color: var(--muted); font-size: 13px; border-bottom: 1px solid #657267; padding-bottom: 3px; }
+    .portrait { width: 240px; aspect-ratio: 1; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); filter: saturate(.78); }
+    .portrait-note { margin: 12px 0 0; color: var(--muted); font: 10px var(--mono); text-align: center; letter-spacing: .05em; }
+    .proof { border-block: 1px solid var(--line); background: #141b17; }
+    .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .proof-item { padding: 27px 24px; border-right: 1px solid var(--line); }
+    .proof-item:first-child { padding-left: 0; }
+    .proof-item:last-child { border: 0; }
+    .proof-value { display: block; font: 700 27px var(--display); letter-spacing: -.04em; }
+    .proof-label { color: var(--muted); font-size: 11px; }
+    section.content { padding: 92px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; margin-bottom: 42px; }
+    .section-head h2 { margin: 0; font: 600 clamp(29px, 4vw, 42px)/1.15 var(--display); letter-spacing: -.05em; }
+    .section-intro { max-width: 680px; margin: 5px 0 0; color: var(--muted); font-size: 16px; }
+    .expertise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .expertise-card { min-height: 210px; padding: 25px; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; }
+    .card-index { color: var(--accent); font: 11px var(--mono); }
+    .expertise-card h3 { margin: 25px 0 10px; font: 600 19px var(--display); letter-spacing: -.03em; }
+    .expertise-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stack-group { padding: 25px 0; border-top: 1px solid var(--line); }
+    .stack-group h3 { margin-bottom: 16px; color: var(--muted); font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag { padding: 7px 11px; border: 1px solid var(--line); border-radius: 3px; color: var(--text); font-size: 12px; }
+    .experience { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
+    .experience-meta { color: var(--muted); font: 11px var(--mono); }
+    .experience-main h3 { margin-bottom: 8px; font: 600 23px var(--display); letter-spacing: -.04em; }
+    .experience-main p { max-width: 720px; color: var(--muted); }
+    .experience-main ul { padding-left: 19px; color: var(--muted); }
+    .experience-main li { margin: 7px 0; padding-left: 5px; }
+    .experience-main li::marker { color: var(--accent); }
+    .principle { padding: 34px; background: var(--surface); border-left: 3px solid var(--accent); }
+    .principle p { max-width: 850px; margin: 0; font: 500 clamp(21px, 3vw, 30px)/1.45 var(--display); letter-spacing: -.035em; }
+    .principle span { display: block; margin-top: 18px; color: var(--muted); font: 11px var(--mono); }
+    .contact-panel { display: flex; justify-content: space-between; align-items: center; gap: 40px; padding: 38px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; }
+    .contact-panel h2 { margin-bottom: 8px; font: 600 30px var(--display); letter-spacing: -.05em; }
+    .contact-panel p { margin: 0; color: var(--muted); font-size: 14px; }
+    footer { padding: 28px 0 38px; color: var(--muted); font: 10px var(--mono); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding: 72px 0 64px; gap: 38px; }
+      .portrait-wrap { grid-row: 1; }
+      .portrait { width: 112px; }
+      .portrait-note { text-align: left; }
+      .proof-grid { grid-template-columns: 1fr 1fr; }
+      .proof-item { padding: 20px 14px; border-bottom: 1px solid var(--line); }
+      .proof-item:first-child { padding-left: 14px; }
+      .proof-item:nth-child(2) { border-right: 0; }
+      .proof-item:nth-child(3), .proof-item:nth-child(4) { border-bottom: 0; }
+      section.content { padding: 68px 0; }
+      .section-head, .experience { grid-template-columns: 1fr; gap: 14px; }
+      .expertise-grid { grid-template-columns: 1fr 1fr; }
+      .contact-panel { align-items: flex-start; flex-direction: column; padding: 26px; }
     }
-
-    header {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 25px;
-      margin-bottom: 35px;
+    @media (max-width: 520px) {
+      .wrap { width: min(var(--max), calc(100% - 36px)); }
+      .nav { min-height: 66px; }
+      .nav-links { gap: 14px; font-size: 11px; }
+      .availability { display: none; }
+      h1 { font-size: 46px; }
+      .hero-copy { font-size: 16px; }
+      .expertise-grid, .stack { grid-template-columns: 1fr; }
+      .expertise-card { min-height: 0; }
+      .footer-inner { flex-direction: column; }
     }
-    .header {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 25px;
-    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="wordmark" href="#top">PABLO MEDINA<span>.</span></a>
+      <div class="nav-links">
+        <a href="#expertise">Expertise</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <span class="availability">Independent consultant</span>
+    </nav>
+  </div>
 
-    .header-left {
-      flex-shrink: 0;
-    }
-
-    .logo {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--crail);
-      box-shadow: 0 2px 6px var(--shadow);
-    }
-
-    h1 {
-      font-size: 2.6rem;
-      margin: 0;
-    }
-
-    .subtitle {
-      color: var(--secondary);
-      font-size: 1.1rem;
-      font-weight: 500;
-    }
-
-    .contact {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      font-size: 0.95rem;
-    }
-
-    a {
-      color: var(--link);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    section {
-      margin-bottom: 40px;
-    }
-
-    h2 {
-      font-size: 1.45rem;
-      margin-bottom: 18px;
-      border-left: 4px solid var(--accent);
-      padding-left: 12px;
-    }
-
-    details > summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      border-radius: 6px;
-    }
-
-    details > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details > summary h2 {
-      margin: 0;
-    }
-
-    details > summary::after {
-      content: "";
-      flex-shrink: 0;
-      width: 9px;
-      height: 9px;
-      margin-right: 6px;
-      border-right: 2px solid var(--accent);
-      border-bottom: 2px solid var(--accent);
-      transform: rotate(45deg);
-      transition: transform 0.2s ease;
-    }
-
-    details:not([open]) > summary {
-      margin-bottom: 0;
-    }
-
-    details:not([open]) > summary::after {
-      transform: rotate(-45deg);
-    }
-
-    details > summary:hover h2 {
-      color: var(--accent);
-    }
-
-    details > summary:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-    }
-
-    .card {
-      background: var(--card);
-      padding: 22px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 3px var(--shadow);
-    }
-
-    .skills {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 18px;
-    }
-
-    .skills ul {
-      padding-left: 18px;
-      margin: 6px 0 0;
-    }
-
-    .job {
-      margin-bottom: 28px;
-    }
-
-    .job:last-child {
-      margin-bottom: 0;
-    }
-
-    .job h3 {
-      margin: 0;
-      font-size: 1.15rem;
-    }
-
-    .job span {
-      display: block;
-      margin-top: 2px;
-      color: var(--secondary);
-      font-size: 0.9rem;
-    }
-
-    li::marker {
-      color: var(--accent);
-    }
-
-    ul {
-      margin-top: 10px;
-      padding-left: 20px;
-    }
-
-    .quote {
-      margin: 0;
-      padding: 22px 26px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 0 10px 10px 0;
-      box-shadow: 0 1px 3px var(--shadow);
-    }
-
-    .quote blockquote {
-      margin: 0;
-    }
-
-    .quote p {
-      margin: 0;
-      font-size: 1.1rem;
-      font-style: italic;
-      color: var(--primary);
-    }
-
-    .quote p::before {
-      content: "\201C";
-    }
-
-    .quote p::after {
-      content: "\201D";
-    }
-
-    .quote figcaption {
-      margin-top: 10px;
-      text-align: right;
-      color: var(--secondary);
-      font-size: 0.95rem;
-    }
-
-    .quote-note {
-      margin: 16px 0 0;
-      color: var(--secondary);
-    }
-
-    footer {
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--secondary);
-      margin-top: 45px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 2.1rem;
-      }
-
-      .contact {
-        flex-direction: column;
-        gap: 6px;
-      }
-      .header {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .logo {
-        width: 90px;
-        height: 90px;
-      }
-
-    }
-    </style>
-  </head>
-
-  <body>
-
-    <div class="container">
-
-      <!-- HEADER -->
-      <header class="header">
-
-        <div class="header-left">
-          <img
-              class="logo"
-              src="assets/img/profile.jpg"
-              width="110"
-              height="110"
-              title="Yes, it's me"
-              alt="Pablo Medina - Profile Photo"
-              />
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Senior Backend Engineer · Technical Consultant</div>
+        <h1>I make complex backend systems <em>work better.</em></h1>
+        <p class="hero-copy">I design, build, modernize and operate the systems businesses rely on. With more than two decades of hands-on engineering, I bring deep backend experience, pragmatic architecture and production-focused problem solving to challenging software projects.</p>
+        <div class="hero-actions">
+          <a class="button" href="mailto:pablo.emilio.medina@fastmail.com">Discuss a project <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://www.linkedin.com/in/pabloemiliomedina/" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a>
+          <a class="text-link" href="https://github.com/pemedina" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
-
-        <div class="header-right">
-          <h1>Pablo Medina</h1>
-
-          <div class="subtitle">
-            Senior Backend Developer · Cloud &amp; DevOps
-          </div>
-          <div class="contact">
-            <div><span aria-hidden="true">📍</span> Argentina</div>
-            <div><span aria-hidden="true">📧</span> <a href="mailto:pablo.emilio.medina@fastmail.com">pablo.emilio.medina@fastmail.com</a></div>
-            <div><span aria-hidden="true">📞</span> <a href="tel:+5492804680658">+54 9 280 468 0658</a></div>
-            <div><span aria-hidden="true">🌐</span> <a href="https://www.pablomedina.dev" target="_blank" rel="noopener">pablomedina.dev</a></div>
-            <div><span aria-hidden="true">💻</span> <a href="https://github.com/pemedina" target="_blank" rel="noopener">GitHub</a></div>
-            <div><span aria-hidden="true">🔗</span> <a href="https://www.linkedin.com/in/pabloemiliomedina/" target="_blank" rel="noopener">LinkedIn</a></div>
-          </div>
-        </div>
-
-      </header>
-
-
-      <!-- QUOTE -->
-      <section>
-        <figure class="quote">
-          <blockquote>
-            <p>We are reaching a point where writing code is no longer the hardest part of
-            software engineering for AI. Understanding the full implications of a change,
-            respecting an existing architecture, anticipating edge cases and delivering
-            something another engineer can confidently approve are much harder.</p>
-          </blockquote>
-          <figcaption>— Mr Claude</figcaption>
-        </figure>
-
-        <p class="quote-note">
-          That's the kind of work I'm steadily moving into. After 20+ years as a
-          hands-on developer, my focus is shifting from writing code to owning the
-          change: understanding its impact, respecting the architecture already in
-          place, catching edge cases early and shipping work a reviewer can approve
-          with confidence. That's the profile the AI era asks for.
-        </p>
-      </section>
-
-      <!-- SUMMARY -->
-      <section>
-        <details open>
-          <summary><h2>Professional Summary</h2></summary>
-
-          <div class="card">
-            Senior backend developer with 20+ years of experience and a proven record as a
-            Top Rated Plus consultant on Upwork.
-            100% Job Success with 23,526+ hours delivered for international clients.
-            Specialized in backend development with PHP, Go, and Python, cloud-native
-            architectures on AWS, and AI-assisted development workflows.
-          </div>
-        </details>
-      </section>
-
-      <!-- SKILLS -->
-      <section>
-        <details open>
-          <summary><h2>Core Skills</h2></summary>
-
-          <div class="card skills">
-
-            <div>
-              <strong>Languages</strong>
-              <ul>
-                <li>PHP</li>
-                <li>Go</li>
-                <li>Python</li>
-                <li>Bash</li>
-              </ul>
-            </div>
-
-            <div>
-              <strong>Frameworks</strong>
-              <ul>
-                <li>Laravel</li>
-                <li>FastAPI</li>
-                <li>Flask</li>
-                <li>Gin / Cobra</li>
-              </ul>
-            </div>
-
-            <div>
-              <strong>Cloud & DevOps</strong>
-              <ul>
-                <li>AWS (EC2, RDS, S3, Lambda, Bedrock)</li>
-                <li>Digital Ocean (Spaces, Functions, Compute)</li>
-                <li>Docker</li>
-                <li>CI/CD</li>
-              </ul>
-            </div>
-
-            <div>
-              <strong>Tools</strong>
-              <ul>
-                <li>Git / GitHub</li>
-                <li>GitHub Copilot</li>
-                <li>Claude Code</li>
-                <li>Linux</li>
-              </ul>
-            </div>
-
-          </div>
-        </details>
-      </section>
-
-      <!-- RECOGNITION -->
-      <section>
-        <details open>
-          <summary><h2>Professional Recognition</h2></summary>
-
-          <div class="card">
-            <ul>
-              <li>Top Rated Plus Consultant on Upwork</li>
-              <li>100% Job Success Score</li>
-              <li>23,526+ Hours Delivered</li>
-              <li>Consistently 5-Star Client Feedback</li>
-            </ul>
-          </div>
-        </details>
-      </section>
-
-      <!-- EXPERIENCE -->
-      <section>
-        <details open>
-          <summary><h2>Professional Experience</h2></summary>
-
-          <div class="card">
-
-            <div class="job">
-              <h3>Senior Backend Developer / Top Rated Plus Consultant</h3>
-              <span>Upwork & Independent Consulting · 2002 – Present</span>
-
-              <ul>
-                <li>Achieved Top Rated Plus status with 100% Job Success score.</li>
-                <li>Completed 73 successful contracts with 23,526+ logged hours.</li>
-                <li>Built long-term partnerships with startups and enterprise clients.</li>
-                <li>Designed and developed backend systems using Laravel, FastAPI, and Go.</li>
-                <li>Built and scaled cloud infrastructure on AWS.</li>
-                <li>Implemented AI-powered solutions using Amazon Bedrock.</li>
-                <li>Integrated AI-assisted workflows using Claude and GitHub Copilot.</li>
-                <li>Automated deployments and infrastructure using CI/CD and IaC.</li>
-                <li>Recognized for reliability, communication, and technical leadership.</li>
-              </ul>
-            </div>
-
-          </div>
-        </details>
-      </section>
-
-      <!-- PROJECTS -->
-      <section>
-        <details open>
-          <summary><h2>Selected Projects</h2></summary>
-
-          <div class="card">
-
-            <div class="job">
-              <h3>Cloud-Native SaaS Platform</h3>
-              <span>Laravel · AWS · Docker</span>
-
-              <ul>
-                <li>Built a multi-tenant backend serving thousands of users.</li>
-                <li>Implemented auto-scaling, monitoring, and alerting.</li>
-                <li>Reduced operational costs through cloud optimization.</li>
-              </ul>
-            </div>
-
-            <div class="job">
-              <h3>AI-Assisted Development Workflow</h3>
-              <span>Claude · GitHub Copilot · Python</span>
-
-              <ul>
-                <li>Integrated AI tools into daily development processes.</li>
-                <li>Improved development speed and test coverage.</li>
-                <li>Standardized code quality and documentation.</li>
-              </ul>
-            </div>
-
-          </div>
-        </details>
-      </section>
-
-      <!-- EDUCATION -->
-      <section>
-        <details open>
-          <summary><h2>Education & Continuous Learning</h2></summary>
-
-          <div class="card">
-            <ul>
-              <li>Continuous Professional Development in Cloud & Software Architecture</li>
-              <li>AWS Training & Self-Directed Certifications</li>
-              <li>Advanced DevOps & Distributed Systems Coursework</li>
-            </ul>
-          </div>
-        </details>
-      </section>
-
-      <!-- FOOTER -->
-      <footer>
-        © 2026 Pablo Medina · Senior Backend Developer &amp; Cloud Engineer
-      </footer>
-
+      </div>
+      <div class="portrait-wrap">
+        <img class="portrait" src="assets/img/profile.jpg" width="240" height="240" alt="Portrait of Pablo Medina">
+        <p class="portrait-note">BASED IN ARGENTINA · WORKING WORLDWIDE</p>
+      </div>
     </div>
 
-  </body>
+    <div class="proof">
+      <div class="wrap proof-grid">
+        <div class="proof-item"><span class="proof-value">20+</span><span class="proof-label">Years in software engineering</span></div>
+        <div class="proof-item"><span class="proof-value">23,526+</span><span class="proof-label">Hours delivered on Upwork</span></div>
+        <div class="proof-item"><span class="proof-value">100%</span><span class="proof-label">Upwork Job Success</span></div>
+        <div class="proof-item"><span class="proof-value">Top Rated Plus</span><span class="proof-label">Upwork talent recognition</span></div>
+      </div>
+    </div>
+
+    <section class="content" id="expertise">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">01 / What I do</div>
+          <div>
+            <h2>Engineering beyond the feature.</h2>
+            <p class="section-intro">The hard part is rarely just writing code. It is understanding the system, making sound trade-offs, managing change safely and keeping software reliable as it evolves.</p>
+          </div>
+        </div>
+        <div class="expertise-grid">
+          <article class="expertise-card">
+            <span class="card-index">01 — ARCHITECTURE</span>
+            <h3>Backend engineering</h3>
+            <p>API design, domain logic, integrations and maintainable services. Strong hands-on experience with long-lived applications and complex business workflows.</p>
+          </article>
+          <article class="expertise-card">
+            <span class="card-index">02 — MODERNIZATION</span>
+            <h3>Legacy systems</h3>
+            <p>Incremental upgrades, refactoring, framework migrations and dependency modernization without losing sight of production stability.</p>
+          </article>
+          <article class="expertise-card">
+            <span class="card-index">03 — DATA</span>
+            <h3>Databases at scale</h3>
+            <p>Relational data modeling, query and index optimization, performance analysis and operational work with large MySQL workloads.</p>
+          </article>
+          <article class="expertise-card">
+            <span class="card-index">04 — INFRASTRUCTURE</span>
+            <h3>Cloud & operations</h3>
+            <p>AWS, Linux, containers, networking, deployment automation, observability and the practical realities of running production systems.</p>
+          </article>
+          <article class="expertise-card">
+            <span class="card-index">05 — INTEGRATION</span>
+            <h3>AI in real systems</h3>
+            <p>Integrating model capabilities into backend workflows, with attention to structured output, validation, retries and operational safeguards.</p>
+          </article>
+          <article class="expertise-card">
+            <span class="card-index">06 — DELIVERY</span>
+            <h3>Technical ownership</h3>
+            <p>Taking responsibility for the whole change: understanding impact, anticipating edge cases, testing assumptions and delivering reviewable work.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">02 / Technology</div>
+          <div>
+            <h2>The tools serve the problem.</h2>
+            <p class="section-intro">A backend-first toolkit built over years of shipping and maintaining software. I choose technologies based on constraints, not fashion.</p>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="stack-group">
+            <h3>Languages</h3>
+            <div class="tags"><span class="tag">PHP</span><span class="tag">Go</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Bash</span></div>
+          </div>
+          <div class="stack-group">
+            <h3>Frameworks & runtimes</h3>
+            <div class="tags"><span class="tag">Laravel</span><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Gin</span><span class="tag">Cobra</span></div>
+          </div>
+          <div class="stack-group">
+            <h3>Data & messaging</h3>
+            <div class="tags"><span class="tag">MySQL</span><span class="tag">Redis</span><span class="tag">Queues</span><span class="tag">SQL optimization</span></div>
+          </div>
+          <div class="stack-group">
+            <h3>Cloud & delivery</h3>
+            <div class="tags"><span class="tag">AWS</span><span class="tag">Bedrock</span><span class="tag">DigitalOcean</span><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">CI/CD</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">03 / Track record</div>
+          <div>
+            <h2>Long-term engineering partnerships.</h2>
+            <p class="section-intro">I value continuity, technical context and systems that remain understandable years after the first release.</p>
+          </div>
+        </div>
+        <div class="experience">
+          <div class="experience-meta">INDEPENDENT CONSULTING<br>UPWORK · INTERNATIONAL CLIENTS</div>
+          <div class="experience-main">
+            <h3>Senior Backend Engineer & Technical Consultant</h3>
+            <p>More than 20 years building software, including long-running client engagements and substantial backend systems. My work spans application development, architecture, database performance, infrastructure and modernization.</p>
+            <ul>
+              <li>Top Rated Plus on Upwork, with a 100% Job Success score and more than 23,526 hours delivered.</li>
+              <li>Extensive PHP experience, including Laravel and the evolution of established production applications.</li>
+              <li>Backend development with Go and Python, from APIs and services to automation and integrations.</li>
+              <li>Hands-on responsibility for cloud infrastructure, Linux servers, deployments and production troubleshooting.</li>
+              <li>Practical integration of AI services into software workflows, with validation and reliability as first-class concerns.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="wrap principle">
+        <p>“Good engineering is not about producing more code. It is about making the right change, understanding its consequences and leaving the system in a better state.”</p>
+        <span>HOW I APPROACH SOFTWARE ENGINEERING</span>
+      </div>
+    </section>
+
+    <section class="content" id="contact">
+      <div class="wrap contact-panel">
+        <div>
+          <div class="section-kicker">04 / Get in touch</div>
+          <h2>Have a difficult backend problem?</h2>
+          <p>For architecture, modernization, performance or backend development engagements.</p>
+        </div>
+        <a class="button" href="mailto:pablo.emilio.medina@fastmail.com">pablo.emilio.medina@fastmail.com <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Pablo Medina · Senior Backend Engineer</span>
+      <span>Argentina · <a href="https://github.com/pemedina" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/pabloemiliomedina/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+    </div>
+  </footer>
+</body>
 </html>
