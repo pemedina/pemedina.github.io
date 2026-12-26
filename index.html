@@ -54,6 +54,7 @@
     .wordmark span { color: var(--accent); }
     .nav-links { display: flex; gap: 28px; color: var(--muted); font-size: 13px; }
     .nav-links a:hover { color: var(--text); }
+    .menu-toggle { display: none; }
     .availability { font: 11px var(--mono); color: var(--accent); letter-spacing: .04em; }
     .availability:before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 9px 1px 0; border-radius: 50%; background: var(--accent); }
     .hero { padding: 104px 0 88px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; align-items: center; gap: 72px; }
@@ -123,10 +124,19 @@
     }
     @media (max-width: 520px) {
       .wrap { width: calc(100% - 36px); }
-      .nav { min-height: 66px; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding-block: 12px; }
+      .nav { position: relative; min-height: 66px; flex-wrap: nowrap; justify-content: space-between; gap: 12px; padding-block: 12px; }
       .wordmark { flex: 0 0 auto; }
-      .nav-links { flex: 1 1 100%; justify-content: space-between; gap: 12px; order: 2; }
-      .nav-links a { display: inline-flex; align-items: center; min-height: 36px; }
+      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 44px; min-height: 44px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font: 11px var(--mono); cursor: pointer; }
+      .menu-toggle:hover, .menu-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+      .menu-icon { display: grid; gap: 4px; width: 16px; }
+      .menu-icon span { display: block; height: 1.5px; width: 16px; background: currentColor; transition: transform .18s ease, opacity .18s ease; }
+      .menu-toggle[aria-expanded="true"] .menu-icon span:first-child { transform: translateY(5.5px) rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) { opacity: 0; }
+      .menu-toggle[aria-expanded="true"] .menu-icon span:last-child { transform: translateY(-5.5px) rotate(-45deg); }
+      .nav-links { display: none; position: absolute; z-index: 5; top: calc(100% + 1px); right: 0; left: 0; flex-direction: column; gap: 0; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 14px 32px rgb(0 0 0 / .28); }
+      .nav-links.is-open { display: flex; }
+      .nav-links a { display: flex; align-items: center; min-height: 46px; padding: 0 12px; border-radius: 4px; }
+      .nav-links a:hover { background: var(--line); }
       .availability { display: none; }
       .hero { padding: 42px 0 48px; gap: 24px; }
       .portrait { width: 88px; }
@@ -168,7 +178,11 @@
   <div class="topbar">
     <nav class="wrap nav" aria-label="Main navigation">
       <a class="wordmark" href="#top">PABLO MEDINA<span>.</span></a>
-      <div class="nav-links">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="menu-label">MENU</span>
+      </button>
+      <div class="nav-links" id="primary-menu">
         <a href="#expertise">Expertise</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
@@ -329,5 +343,38 @@
       <span>Argentina · <a href="https://github.com/pemedina" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/pabloemiliomedina/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      const toggle = document.querySelector('.menu-toggle');
+      const menu = document.querySelector('#primary-menu');
+
+      if (!toggle || !menu) return;
+
+      const closeMenu = () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation menu');
+        menu.classList.remove('is-open');
+      };
+
+      toggle.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+        menu.classList.toggle('is-open', !isOpen);
+      });
+
+      menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          closeMenu();
+          toggle.focus();
+        }
+      });
+      document.addEventListener('click', event => {
+        if (!toggle.contains(event.target) && !menu.contains(event.target)) closeMenu();
+      });
+    })();
+  </script>
 </body>
 </html>
